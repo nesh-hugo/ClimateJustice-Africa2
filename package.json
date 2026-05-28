@@ -1,0 +1,27 @@
+{
+  "name": "climatejustice-africa",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Modern full-stack climate-tech platform for African youth, NGOs, schools, and local governments.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace @cja/web\" \"npm run dev --workspace @cja/api\"",
+    "dev:web": "npm run dev --workspace @cja/web",
+    "dev:api": "npm run dev --workspace @cja/api",
+    "build": "npm run build --workspace @cja/web && npm run build --workspace @cja/api",
+    "lint": "npm run lint --workspace @cja/web",
+    "db:generate": "npm run db:generate --workspace @cja/database",
+    "db:migrate": "npm run db:migrate --workspace @cja/database",
+    "db:seed": "npm run db:seed --workspace @cja/database"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.3"
+  },
+  "engines": {
+    "node": ">=20.11"
+  }
+}
